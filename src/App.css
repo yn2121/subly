@@ -1,0 +1,233 @@
+/* ── リセット ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: #0d1128; color: #fff; font-family: system-ui, sans-serif; }
+
+/* ── レイアウト ── */
+.min-h-screen { min-height: 100vh; }
+.relative { position: relative; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.inset-0 { inset: 0; }
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; scrollbar-width: none; }
+.overflow-x-auto::-webkit-scrollbar { display: none; }
+
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+.gap-1 { gap: 4px; }
+.gap-1\.5 { gap: 6px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-x-3 { column-gap: 12px; }
+.gap-y-1 { row-gap: 4px; }
+
+.max-w-md { max-width: 28rem; margin-left: auto; margin-right: auto; }
+.w-full { width: 100%; }
+.w-2 { width: 8px; }
+.w-2\.5 { width: 10px; }
+.w-7 { width: 28px; }
+.w-8 { width: 32px; }
+.w-9 { width: 36px; }
+.w-10 { width: 40px; }
+.w-12 { width: 48px; }
+.w-14 { width: 56px; }
+.w-24 { width: 96px; }
+.w-96 { width: 384px; }
+.w-72 { width: 288px; }
+.h-2 { height: 8px; }
+.h-6 { height: 24px; }
+.h-7 { height: 28px; }
+.h-8 { height: 32px; }
+.h-9 { height: 36px; }
+.h-10 { height: 40px; }
+.h-12 { height: 48px; }
+.h-14 { height: 56px; }
+.h-96 { height: 384px; }
+.h-72 { height: 288px; }
+.min-w-0 { min-width: 0; }
+
+/* ── スペーシング ── */
+.p-1 { padding: 4px; }
+.p-4 { padding: 16px; }
+.p-5 { padding: 20px; }
+.p-6 { padding: 24px; }
+.pb-2 { padding-bottom: 8px; }
+.pb-10 { padding-bottom: 40px; }
+.pb-28 { padding-bottom: 112px; }
+.pt-14 { padding-top: 56px; }
+.pt-4 { padding-top: 16px; }
+.pl-2 { padding-left: 8px; }
+.pl-8 { padding-left: 32px; }
+.pr-4 { padding-right: 16px; }
+.px-3 { padding-left: 12px; padding-right: 12px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+.py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+.py-3 { padding-top: 12px; padding-bottom: 12px; }
+.py-4 { padding-top: 16px; padding-bottom: 16px; }
+.py-16 { padding-top: 64px; padding-bottom: 64px; }
+
+.mt-0\.5 { margin-top: 2px; }
+.mt-1 { margin-top: 4px; }
+.mt-1\.5 { margin-top: 6px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mt-6 { margin-top: 24px; }
+.mb-1\.5 { margin-bottom: 6px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.ml-1 { margin-left: 4px; }
+.ml-2 { margin-left: 8px; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ── タイポグラフィ ── */
+.text-xs { font-size: 12px; line-height: 16px; }
+.text-sm { font-size: 14px; line-height: 20px; }
+.text-base { font-size: 16px; line-height: 24px; }
+.text-lg { font-size: 18px; line-height: 28px; }
+.text-3xl { font-size: 30px; line-height: 36px; }
+.text-5xl { font-size: 48px; line-height: 1; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-black { font-weight: 900; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.uppercase { text-transform: uppercase; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.align-middle { vertical-align: middle; }
+
+/* ── カラー ── */
+.text-white { color: #fff; }
+.text-slate-300 { color: #cbd5e1; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-slate-600 { color: #475569; }
+.text-indigo-100 { color: #e0e7ff; }
+.text-indigo-200 { color: #c7d2fe; }
+.text-indigo-300 { color: #a5b4fc; }
+.text-red-300 { color: #fca5a5; }
+.text-red-400 { color: #f87171; }
+.text-orange-300 { color: #fdba74; }
+.text-orange-400 { color: #fb923c; }
+.text-red-300 { color: #fca5a5; }
+.text-lime-300 { color: #bef264; }
+.text-blue-300 { color: #93c5fd; }
+.text-violet-300 { color: #c4b5fd; }
+
+/* カテゴリーテキスト */
+.text-red-300 { color: #fca5a5; }
+.text-orange-300 { color: #fdba74; }
+.text-teal-300 { color: #5eead4; }
+.text-blue-300 { color: #93c5fd; }
+.text-indigo-300 { color: #a5b4fc; }
+
+/* ── 背景 ── */
+.bg-white { background: #fff; }
+.bg-red-500\/15 { background: rgba(239,68,68,0.15); }
+.bg-orange-500\/15 { background: rgba(249,115,22,0.15); }
+.bg-blue-500\/15 { background: rgba(59,130,246,0.15); }
+.bg-lime-500\/15 { background: rgba(132,204,22,0.15); }
+.bg-indigo-500\/15 { background: rgba(99,102,241,0.15); }
+.bg-slate-500\/15 { background: rgba(100,116,139,0.15); }
+
+/* ── ボーダー ── */
+.border { border-width: 1px; border-style: solid; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-white\/10 { border-color: rgba(255,255,255,0.1); }
+.border-indigo-500\/30 { border-color: rgba(99,102,241,0.3); }
+.border-red-500\/30 { border-color: rgba(239,68,68,0.3); }
+.border-orange-500\/30 { border-color: rgba(249,115,22,0.3); }
+.border-blue-500\/30 { border-color: rgba(59,130,246,0.3); }
+.border-lime-500\/30 { border-color: rgba(132,204,22,0.3); }
+.border-indigo-500\/30 { border-color: rgba(99,102,241,0.3); }
+.border-violet-500\/30 { border-color: rgba(139,92,246,0.3); }
+
+/* ── 角丸 ── */
+.rounded-full { border-radius: 9999px; }
+.rounded-lg { border-radius: 8px; }
+.rounded-xl { border-radius: 12px; }
+.rounded-2xl { border-radius: 16px; }
+.rounded-3xl { border-radius: 24px; }
+.rounded-t-3xl { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+.rounded-md { border-radius: 6px; }
+
+/* ── グラデーション（アイコン背景） ── */
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-to)); }
+.from-red-500 { --tw-gradient-from: #ef4444; }
+.to-pink-600 { --tw-gradient-to: #db2777; }
+.from-orange-500 { --tw-gradient-from: #f97316; }
+.to-amber-400 { --tw-gradient-to: #fbbf24; }
+.from-blue-500 { --tw-gradient-from: #3b82f6; }
+.to-cyan-500 { --tw-gradient-to: #06b6d4; }
+.from-lime-500 { --tw-gradient-from: #84cc16; }
+.to-green-500 { --tw-gradient-to: #22c55e; }
+.from-indigo-500 { --tw-gradient-from: #6366f1; }
+.to-violet-600 { --tw-gradient-to: #7c3aed; }
+.from-slate-400 { --tw-gradient-from: #94a3b8; }
+.to-slate-500 { --tw-gradient-to: #64748b; }
+.from-pink-500 { --tw-gradient-from: #ec4899; }
+.to-rose-500 { --tw-gradient-to: #f43f5e; }
+.from-purple-500 { --tw-gradient-from: #a855f7; }
+.to-violet-600 { --tw-gradient-to: #7c3aed; }
+.from-teal-500 { --tw-gradient-from: #14b8a6; }
+.to-cyan-600 { --tw-gradient-to: #0891b2; }
+.from-yellow-500 { --tw-gradient-from: #eab308; }
+.to-orange-400 { --tw-gradient-to: #fb923c; }
+.from-green-500 { --tw-gradient-from: #22c55e; }
+
+/* ── その他ユーティリティ ── */
+.pointer-events-none { pointer-events: none; }
+.cursor-pointer { cursor: pointer; }
+.select-none { user-select: none; }
+.appearance-none { appearance: none; }
+.transition-all { transition: all 0.2s; }
+.transition-opacity { transition: opacity 0.2s; }
+.transition-transform { transition: transform 0.2s; }
+.duration-200 { transition-duration: 200ms; }
+.duration-500 { transition-duration: 500ms; }
+.opacity-0 { opacity: 0; }
+.opacity-40 { opacity: 0.4; }
+.opacity-100 { opacity: 1; }
+.blur-3xl { filter: blur(64px); }
+.z-50 { z-index: 50; }
+.space-y-2 > * + * { margin-top: 8px; }
+.space-y-3 > * + * { margin-top: 12px; }
+.space-y-4 > * + * { margin-top: 16px; }
+.space-y-5 > * + * { margin-top: 20px; }
+
+/* ── ホバー・アクティブ ── */
+.hover\:scale-\[1\.01\]:hover { transform: scale(1.01); }
+.hover\:scale-110:hover { transform: scale(1.1); }
+.hover\:opacity-100:hover { opacity: 1; }
+.active\:scale-95:active { transform: scale(0.95); }
+.group:hover .group-hover\:opacity-100 { opacity: 1; }
+
+/* ── フォーカス ── */
+input:focus, select:focus { outline: none; border-color: #6366f1 !important; }
+
+/* ── 位置 ── */
+.top-0\.5 { top: 2px; }
+.top-1\/2 { top: 50%; }
+.top-3 { top: 12px; }
+.right-3 { right: 12px; }
+.right-4 { right: 16px; }
+.right-6 { right: 24px; }
+.bottom-8 { bottom: 32px; }
+.-top-40 { top: -160px; }
+.-left-20 { left: -80px; }
+.-right-20 { right: -80px; }
+.-translate-y-1\/2 { transform: translateY(-50%); }
