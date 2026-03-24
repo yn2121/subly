@@ -68,7 +68,13 @@ const INITIAL_SUBS = [
 ];
 
 const fmt = (n) => new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(n);
-const daysUntil = (d) => Math.ceil((new Date(d) - new Date()) / 86400000);
+const daysUntil = (d) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(d);
+  target.setHours(0, 0, 0, 0);
+  return Math.round((target - today) / 86400000);
+};
 const resolveIcon = (category, tag) => {
   const cat = TAXONOMY[category];
   if (!cat) return Tag;
@@ -336,7 +342,7 @@ function SubCard({ sub, onDelete, onEdit, warningDays }) {
   const Icon = resolveIcon(sub.category, sub.tag);
   const days = daysUntil(sub.renewalDate);
   const urgencyColor = days <= 0 ? "text-red-400" : days <= warningDays ? "text-orange-400" : "text-slate-500";
-  const urgencyLabel = days <= 0 ? "本日！" : days <= warningDays ? `${days}日後⚠` : `${days}日後`;
+  const urgencyLabel = days < 0 ? `${Math.abs(days)}日超過` : days === 0 ? "本日！" : days <= warningDays ? `${days}日後⚠` : `${days}日後`;
   return (
     <div className="group relative rounded-2xl p-4 border border-white/10 transition-all duration-200 hover:scale-[1.01]"
          style={{ background: "rgba(255,255,255,0.05)" }}>
@@ -389,6 +395,23 @@ export default function App() {
   });
 
   useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(subs)); }, [subs]);
+  const advanceToNextMonth = (dateStr) => {
+  const d = new Date(dateStr);
+  d.setMonth(d.getMonth() + 1);
+  return d.toISOString().split("T")[0];
+};
+
+useEffect(() => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  setSubs(prev => prev.map(s => {
+    let date = s.renewalDate;
+    while (new Date(date) < today) {
+      date = advanceToNextMonth(date);
+    }
+    return { ...s, renewalDate: date };
+  }));
+}, []);
   useEffect(() => { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }, [settings]);
 
   const [modal, setModal]         = useState(null);       // null | "add" | sub object
